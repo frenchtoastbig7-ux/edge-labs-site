@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Tooling, from Sovereign Edge Inc.</title>
+<meta name="description" content="Software for working with AI, run on your own machines. Our first product is Staffcraft: a self-hosted staff of AI agents that prepares the work and waits for your approval.">
+<!--draft--><meta name="robots" content="noindex, nofollow"><!--/draft-->
+<meta name="theme-color" content="#0A0B0D">
+<meta property="og:title" content="AI Tooling, from Sovereign Edge Inc.">
+<meta property="og:description" content="Software for working with AI, run on your own machines.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0A0B0D;--ink2:#111317;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--text:#E9ECEF;--mute:#9BA3AD;--dim:#6A727C;
+--acc:#9D8CFF;--acc2:#3B2F8F;--sc:#FF8A5B;--sc2:#7A2E14;
+--display:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.kicker{font:500 .75rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0}
+.kicker b{color:var(--acc);font-weight:500}
+.draft{background:#1C1636;color:#CFC6FF;border-bottom:1px solid rgba(157,140,255,.45);font:500 .8rem/1.4 var(--mono);padding:.6rem clamp(1.25rem,4vw,2.5rem)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:3.75rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:600 1.02rem var(--display);letter-spacing:-.01em}
+.brand img{width:26px;height:26px}
+header nav{display:flex;gap:1.25rem;font-size:.875rem}
+header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--text)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(60rem 30rem at 85% -10%,rgba(157,140,255,.18),transparent 60%),
+ radial-gradient(30rem 22rem at 5% 105%,rgba(255,138,91,.08),transparent 60%),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 96px),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 96px);
+ -webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.hero .wrap{position:relative;padding-top:clamp(5rem,13vw,9rem);padding-bottom:clamp(4rem,9vw,6.5rem)}
+h1{font:700 clamp(2.7rem,7.5vw,5.75rem)/.96 var(--display);letter-spacing:-.045em;margin:1.25rem 0 1.5rem;max-width:13ch}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(1.1rem,1.8vw,1.3rem);color:var(--mute);max-width:38rem;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:999px;font:600 .95rem var(--sans);text-decoration:none;border:1px solid var(--line2);transition:border-color .25s,background .25s,color .25s}
+.btn.primary{background:var(--acc);color:#0A0B0D;border-color:var(--acc)}
+.btn.sc{background:var(--sc);color:#0A0B0D;border-color:var(--sc)}
+.btn:hover{border-color:var(--text)}.btn.primary:hover,.btn.sc:hover{background:var(--text);border-color:var(--text)}
+section{padding:clamp(4rem,9vw,6.5rem) 0}
+h2{font:700 clamp(1.9rem,4.2vw,3rem)/1.04 var(--display);letter-spacing:-.035em;margin:.75rem 0 1.25rem}
+.sub{color:var(--mute);max-width:40rem;margin:0 0 2.5rem}
+/* product panel */
+.product{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--ink2);position:relative}
+.product::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--sc),var(--sc2))}
+.product .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.5rem,4vw,3rem);padding:clamp(1.75rem,4vw,3rem);background:radial-gradient(40rem 20rem at 100% 0,rgba(255,138,91,.1),transparent 60%)}
+@media (max-width:820px){.product .top{grid-template-columns:1fr}}
+.product h3{font:700 clamp(2.2rem,5vw,3.5rem)/1 var(--display);letter-spacing:-.04em;margin:.9rem 0 1rem}
+.product h3 span{color:var(--sc)}
+.product .top p{color:var(--mute);margin:0 0 1rem;max-width:34rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sc);border:1px solid rgba(255,138,91,.45);border-radius:999px;padding:.35rem .75rem}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sc);box-shadow:0 0 10px var(--sc)}
+.specs{margin:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.specs div{background:var(--ink);padding:.95rem 1.2rem}
+.specs dt{font:500 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.specs dd{margin:.25rem 0 0;font:600 1rem var(--display);letter-spacing:-.01em}
+/* staff roster */
+.roster{border-top:1px solid var(--line);padding:clamp(1.75rem,4vw,3rem)}
+.roster .kicker{margin-bottom:1.25rem}
+.staff{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+@media (max-width:900px){.staff{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.staff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.staff div{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;background:var(--ink)}
+.staff b{display:block;font:600 .72rem var(--mono);letter-spacing:.12em;color:var(--sc)}
+.staff span{font-size:.92rem;color:var(--text)}
+.staff div.cos{grid-column:1/-1;border-color:rgba(255,138,91,.4);background:linear-gradient(135deg,rgba(255,138,91,.12),transparent 70%),var(--ink)}
+/* features */
+.features{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:clamp(1.75rem,4vw,3rem)}
+@media (max-width:900px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.features{grid-template-columns:1fr}}
+.features h4{font:650 1.15rem/1.25 var(--display);letter-spacing:-.02em;margin:.5rem 0 .45rem}
+.features p{color:var(--mute);margin:0;font-size:.97rem}
+.features .kicker{color:var(--sc)}
+.product .bottom{border-top:1px solid var(--line);padding:1.5rem clamp(1.75rem,4vw,3rem);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.product .bottom p{margin:0;color:var(--mute);font-size:.95rem;max-width:40rem}
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+@media (max-width:820px){.principles{grid-template-columns:1fr}}
+.principles div{padding:2rem 2rem 2rem 0;border-bottom:1px solid var(--line)}
+.principles h3{font:600 1.3rem/1.2 var(--display);letter-spacing:-.02em;margin:.9rem 0 .5rem}
+.principles p{color:var(--mute);margin:0}
+.principles .kicker{color:var(--acc)}
+.later{border:1px dashed var(--line2);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.later h3{font:650 1.4rem var(--display);letter-spacing:-.02em;margin:.5rem 0 .25rem}
+.later p{margin:0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--dim);font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
+footer p{margin:0}footer a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--draft--><div class="draft" role="note">Draft. Not published. Staffcraft is not on sale yet: name not trademark-checked, price not set, checkout not connected.</div><!--/draft-->
+<header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="">AI Tooling</a>
+<nav><a href="#staffcraft">Staffcraft</a><a href="#how">How we build</a><a href="https://sovereignedgeinc.com">Sovereign Edge ↗</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="kicker"><b>AI Tooling</b> · A Sovereign Edge Inc. project</p>
+<h1>AI that works <em>for you</em>, on your own machines.</h1>
+<p class="lead">We make software for working with AI. It runs on hardware you own, uses your own model keys, and never acts on the outside world without your say-so.</p>
+<div class="cta"><a class="btn primary" href="#staffcraft">Meet Staffcraft</a><a class="btn" href="mailto:spencer@sovereignedgeinc.com?subject=Staffcraft%20waiting%20list">Join the waiting list</a></div>
+</div></div>
+
+<section id="staffcraft"><div class="wrap">
+<p class="kicker">Our first product</p>
+<h2>A staff, not a chatbot.</h2>
+<p class="sub">Most AI tools answer when asked. Staffcraft gives each of your businesses a standing staff that works on a schedule, and hands you the decisions.</p>
+
+<article class="product">
+<div class="top">
+<div>
+<span class="badge">Coming soon</span>
+<h3>Staff<span>craft</span></h3>
+<p>A self-hosted manager for staffs of AI agents. Each business you run gets a Chief of Staff and nine sections that research, write, build and propose, around the clock, on your own server.</p>
+<p>Anything public, any message, any price change and any purchase waits in an approval queue until you decide.</p>
+</div>
+<dl class="specs">
+<div><dt>Desktop</dt><dd>macOS app</dd></div>
+<div><dt>Server</dt><dd>Your own Linux machine, Docker</dd></div>
+<div><dt>Models</dt><dd>Your own Claude API key</dd></div>
+<div><dt>Status</dt><dd>In testing, not yet on sale</dd></div>
+</dl>
+</div>
+
+<div class="roster">
+<p class="kicker">The staff for each business</p>
+<div class="staff">
+<div class="cos"><b>CoS</b><span>Chief of Staff: plans, tasks the sections, briefs you</span></div>
+<div><b>S1</b><span>Admin</span></div>
+<div><b>S2</b><span>Intelligence</span></div>
+<div><b>S3</b><span>Operations</span></div>
+<div><b>S4</b><span>Logistics</span></div>
+<div><b>S5</b><span>Plans</span></div>
+<div><b>S6</b><span>IT</span></div>
+<div><b>S7</b><span>Marketing</span></div>
+<div><b>S8</b><span>Finance</span></div>
+<div><b>S9</b><span>Communications</span></div>
+</div>
+</div>
+
+<div class="features">
+<div><p class="kicker">01</p><h4>You approve what leaves</h4><p>Listings, posts, emails, customer messages, price changes and purchases are proposals. Low-risk kinds can be auto-approved per business; money and messages never can.</p></div>
+<div><p class="kicker">02</p><h4>Budgets you set</h4><p>Two monthly budgets per business, one for model usage and one for purchases. The Chief of Staff works inside them and can only recommend a change.</p></div>
+<div><p class="kicker">03</p><h4>A sandbox per business</h4><p>Each business gets its own locked-down container and browser. Internet access is off until you switch it on, and your home network stays out of reach either way.</p></div>
+<div><p class="kicker">04</p><h4>Weekly staff meeting</h4><p>Every section briefs a slide and the Chief of Staff presents the week, money included, then acts on what you decide.</p></div>
+<div><p class="kicker">05</p><h4>From your phone</h4><p>Reach your server over your private Tailscale network, or talk to it through Claude with a connector that can read and steer but never approve.</p></div>
+<div><p class="kicker">06</p><h4>Your data stays home</h4><p>Business data lives on your machines. We receive licence checks and nothing else; your staff's prompts go to Anthropic under your own key.</p></div>
+</div>
+
+<div class="bottom">
+<p>Sold as a subscription with a licence key. Price to be announced. You pay Anthropic directly for model usage.</p>
+<a class="btn sc" href="mailto:spencer@sovereignedgeinc.com?subject=Staffcraft%20waiting%20list">Tell me when it ships</a>
+</div>
+</article>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+<p class="kicker">How we build</p>
+<h2>Owned, not rented.</h2>
+<div class="principles">
+<div><p class="kicker">01</p><h3>Your hardware</h3><p>Our tools install on machines you control. There is no cloud dashboard of ours holding your work.</p></div>
+<div><p class="kicker">02</p><h3>A person decides</h3><p>Agents prepare and propose. Anything with consequences waits for a human, and the limits are enforced in code.</p></div>
+<div><p class="kicker">03</p><h3>Plain dealing</h3><p>We say what is built, what is tested and what is not. Nothing here is on sale until it is ready.</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="later"><div><p class="kicker">Later</p><h3>More tools to follow.</h3><p>Later AI tools from Sovereign Edge Inc. will live here.</p></div><a class="btn" href="https://sovereignedgeinc.com">About the company ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>© 2026 <a href="https://sovereignedgeinc.com">Sovereign Edge Inc.</a> AI Tooling is a Sovereign Edge Inc. project. Claude is a trademark of Anthropic; Staffcraft is not affiliated with Anthropic.</p>
+<p><a href="mailto:spencer@sovereignedgeinc.com">spencer@sovereignedgeinc.com</a></p>
+</div></footer>
+</body>
+</html>
