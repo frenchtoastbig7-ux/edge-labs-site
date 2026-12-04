@@ -77,8 +77,16 @@ h2{font:700 clamp(1.9rem,4.2vw,3rem)/1.04 var(--display);letter-spacing:-.035em;
 .features h4{font:650 1.15rem/1.25 var(--display);letter-spacing:-.02em;margin:.5rem 0 .45rem}
 .features p{color:var(--mute);margin:0;font-size:.97rem}
 .features .kicker{color:var(--sc)}
-.product .bottom{border-top:1px solid var(--line);padding:1.5rem clamp(1.75rem,4vw,3rem);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
-.product .bottom p{margin:0;color:var(--mute);font-size:.95rem;max-width:40rem}
+.pricing{border-top:1px solid var(--line);padding:clamp(1.75rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media (max-width:820px){.pricing{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.plan{border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;background:var(--ink)}
+.plan.best{border-color:rgba(255,138,91,.45);background:linear-gradient(135deg,rgba(255,138,91,.12),transparent 70%),var(--ink)}
+.plan .kicker{color:var(--sc)}
+.plan .amount{font:700 2.2rem/1.1 var(--display);letter-spacing:-.04em;margin:.4rem 0 .2rem;color:var(--text)}
+.plan .amount small{font:500 .9rem var(--sans);letter-spacing:0;color:var(--mute);margin-left:.2rem}
+.plan p{margin:0;color:var(--mute);font-size:.92rem}
+.buy p{margin:0 0 1.25rem;color:var(--mute);font-size:.95rem}
 /* principles */
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 @media (max-width:820px){.principles{grid-template-columns:1fr}}
@@ -96,7 +104,7 @@ footer p{margin:0}footer a{color:var(--mute)}
 </style>
 </head>
 <body>
-<!--draft--><div class="draft" role="note">Draft. Not published. Staffcraft is not on sale yet: name not trademark-checked, price not set, checkout not connected.</div><!--/draft-->
+<!--draft--><div class="draft" role="note">Draft. Not published. Staffcraft is not on sale yet. The checkout below waits for Polar to approve the account, and the "Coming soon" badge and status line change at launch.</div><!--/draft-->
 <header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="">AI Tooling</a>
 <nav><a href="#staffcraft">Staffcraft</a><a href="#how">How we build</a><a href="https://sovereignedgeinc.com">Sovereign Edge ↗</a></nav></div></header>
 <main>
@@ -153,9 +161,15 @@ footer p{margin:0}footer a{color:var(--mute)}
 <div><p class="kicker">06</p><h4>Your data stays home</h4><p>Business data lives on your machines. We receive licence checks and nothing else; your staff's prompts go to Anthropic under your own key.</p></div>
 </div>
 
-<div class="bottom">
-<p>Sold as a subscription with a licence key. Price to be announced. You pay Anthropic directly for model usage.</p>
-<a class="btn sc" href="mailto:spencer@sovereignedgeinc.com?subject=Staffcraft%20waiting%20list">Tell me when it ships</a>
+<div class="pricing" id="buy">
+<div class="plans">
+<div class="plan"><p class="kicker">Monthly</p><p class="amount">$19<small>/month</small></p><p>Cancel any time.</p></div>
+<div class="plan best"><p class="kicker">Yearly</p><p class="amount">$190<small>/year</small></p><p>About two months free.</p></div>
+</div>
+<div class="buy">
+<p>Both include a licence key for up to three devices. You pay Anthropic directly for model usage, inside budgets you set. Choose monthly or yearly at checkout; payment is handled by Polar, our merchant of record, without leaving this page.</p>
+<a class="btn sc" href="https://buy.polar.sh/polar_cl_OAghwX3J13nE370oPy11wWNsms0jyjZYlenjN1ApC1Z" data-polar-checkout data-polar-checkout-theme="dark">Subscribe to Staffcraft</a>
+</div>
 </div>
 </article>
 </div></section>
@@ -178,5 +192,6 @@ footer p{margin:0}footer a{color:var(--mute)}
 <p>© 2026 <a href="https://sovereignedgeinc.com">Sovereign Edge Inc.</a> AI Tooling is a Sovereign Edge Inc. project. Claude is a trademark of Anthropic; Staffcraft is not affiliated with Anthropic.</p>
 <p><a href="mailto:spencer@sovereignedgeinc.com">spencer@sovereignedgeinc.com</a></p>
 </div></footer>
+<script src="vendor/polar-checkout-embed-0.6.0.js" defer data-auto-init></script>
 </body>
 </html>
