@@ -42,6 +42,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:999px;font:600 .95rem var(--sans);text-decoration:none;border:1px solid var(--line2);transition:border-color .25s,background .25s,color .25s}
 .btn.primary{background:var(--acc);color:#0A0B0D;border-color:var(--acc)}
 .btn.sc{background:var(--sc);color:#0A0B0D;border-color:var(--sc)}
+.buyrow{display:flex;flex-wrap:wrap;gap:.75rem}.btcnote{font-size:.85rem;color:var(--mute);margin-top:1rem}
 .btn:hover{border-color:var(--text)}.btn.primary:hover,.btn.sc:hover{background:var(--text);border-color:var(--text)}
 section{padding:clamp(4rem,9vw,6.5rem) 0}
 h2{font:700 clamp(1.9rem,4.2vw,3rem)/1.04 var(--display);letter-spacing:-.035em;margin:.75rem 0 1.25rem}
@@ -168,7 +169,11 @@ footer p{margin:0}footer a{color:var(--mute)}
 </div>
 <div class="buy">
 <p>Both include a licence key for up to three devices. You pay Anthropic directly for model usage, inside budgets you set. Choose monthly or yearly at checkout; payment is handled by Polar, our merchant of record, without leaving this page.</p>
+<div class="buyrow">
 <a class="btn sc" href="https://buy.polar.sh/polar_cl_OAghwX3J13nE370oPy11wWNsms0jyjZYlenjN1ApC1Z" data-polar-checkout data-polar-checkout-theme="dark">Subscribe to Staffcraft</a>
+<a class="btn" href="https://homeserver.tail7772b3.ts.net:10000/staffcraft/">Pay with bitcoin</a>
+</div>
+<p class="btcnote">Bitcoin: one year for $190, paid through our own BTCPay Server, with no card and no account. Your key appears on the receipt page; renew from the same page when the year ends.</p>
 </div>
 </div>
 </article>
