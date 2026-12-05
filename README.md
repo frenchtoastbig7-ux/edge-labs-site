@@ -1,6 +1,6 @@
-# AI Tooling website (draft)
+# Edge Labs website (draft)
 
-One-page site for AI Tooling, the Sovereign Edge Inc. project that sells the company's
+One-page site for Edge Labs, the Sovereign Edge Inc. project that sells the company's
 software for working with AI. Its first product is Staffcraft.
 
 Copyright © 2026 Sovereign Edge Inc. All rights reserved.
